@@ -1,0 +1,74 @@
+[
+  {
+    "id": "action-visibility-1",
+    "dimension": "visibility",
+    "title": "Establish an Automated Cryptography Bill of Materials (CBOM)",
+    "description": "Deploy continuous code and binary scanning across internal repositories, CI/CD pipelines, and cloud workloads to discover all algorithms, key sizes, certificates, and libraries.",
+    "timeframe": "Weeks 1–4",
+    "owner": "Application Security Lead & DevSecOps",
+    "impact": "Eliminates blind spots and supports planning against NIST IR 8547 and NY DFS Part 500 guidance."
+  },
+  {
+    "id": "action-visibility-2",
+    "dimension": "visibility",
+    "title": "Audit Third-Party Software & Vendor Cryptographic Supply Chain",
+    "description": "Incorporate CBOM requirements into vendor procurement questionnaires to identify embedded classical cryptography across commercial-off-the-shelf software and partner APIs.",
+    "timeframe": "Months 1–3",
+    "owner": "Vendor Risk Officer & Security Architecture",
+    "impact": "Prevents third-party vendor dependencies from blocking enterprise post-quantum transition timelines."
+  },
+  {
+    "id": "action-ownership-1",
+    "dimension": "ownership",
+    "title": "Formalize Cryptographic Governance & Executive RACI",
+    "description": "Charter a Cryptographic Risk Governance committee under CISO/CIO sponsorship to formally assign asset ownership, establish policy, and report transition progress to executive leadership.",
+    "timeframe": "Weeks 2–6",
+    "owner": "CISO & Enterprise Risk Committee",
+    "impact": "Ensures clear accountability and dedicated engineering budget for post-quantum modernization."
+  },
+  {
+    "id": "action-ownership-2",
+    "dimension": "ownership",
+    "title": "Establish Cryptographic Vulnerability Remediation SLAs",
+    "description": "Define engineering remediation workflows in Jira/ServiceNow prioritizing high-risk classical cryptographic findings (MD5, SHA-1, hardcoded secrets, and static RSA ciphers).",
+    "timeframe": "Months 1–2",
+    "owner": "Security Operations & AppDev Leads",
+    "impact": "Prevents discovered cryptographic vulnerabilities from stalling in unassigned backlogs."
+  },
+  {
+    "id": "action-agility-1",
+    "dimension": "agility",
+    "title": "Enable Hybrid Key Exchange (X25519 + ML-KEM) in Edge Gateways",
+    "description": "Upgrade Edge Nginx proxies and API gateways to TLS 1.3 with hybrid post-quantum key exchange groups to protect data in transit against Harvest Now Decrypt Later (HNDL) attacks.",
+    "timeframe": "Months 1–3",
+    "owner": "Platform Infrastructure & Cloud Engineering",
+    "impact": "Provides immediate post-quantum confidentiality for external customer and partner traffic."
+  },
+  {
+    "id": "action-agility-2",
+    "dimension": "agility",
+    "title": "Abstract Cryptographic Primitives into Agile Security Services",
+    "description": "Refactor monolithic direct cryptographic library calls behind modular microservice gateways or standardized SDK wrappers to allow seamless algorithm swaps without application code rewrites.",
+    "timeframe": "Months 3–6",
+    "owner": "Core Application Architects & Principal Engineers",
+    "impact": "Reduces future cryptographic algorithm replacement time from months down to days."
+  },
+  {
+    "id": "action-roadmap-1",
+    "dimension": "roadmap",
+    "title": "Run a First Inventory in One Priority Environment",
+    "description": "Pick one business-critical application and scan it for cryptography. Use the results to build a baseline CBOM, rank the risks, and draft a phased migration plan.",
+    "timeframe": "Weeks 1–4",
+    "owner": "Executive Sponsor (CISO/CIO) & Security Architecture",
+    "impact": "Gives the team a real baseline and a repeatable process before scaling to more systems."
+  },
+  {
+    "id": "action-roadmap-2",
+    "dimension": "roadmap",
+    "title": "Incorporate NIST PQC Milestones into Multi-Year Architecture Roadmaps",
+    "description": "Align enterprise application lifecycle refresh cycles with the NIST IR 8547 timeline (deprecate classical public key after 2030, disallow by 2035).",
+    "timeframe": "Months 2–4",
+    "owner": "Chief Technology Officer (CTO) & Security Architects",
+    "impact": "Avoids emergency technical debt by scheduling cryptographic upgrades alongside standard cloud modernization."
+  }
+]

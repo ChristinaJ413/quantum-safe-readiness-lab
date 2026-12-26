@@ -1,0 +1,90 @@
+[
+  {
+    "id": "event-1",
+    "date": "August 2024",
+    "year": "2024",
+    "tag": "Standardization",
+    "tagType": "green",
+    "title": "NIST Releases Official PQC Standards",
+    "authority": "National Institute of Standards and Technology (NIST)",
+    "description": "In August 2024, NIST published the first post-quantum standards: FIPS 203 (ML-KEM), FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA). IBM researchers co-developed ML-KEM and ML-DSA.",
+    "impact": "Enterprises gained standardized, production-grade post-quantum algorithms ready for immediate software integration."
+  },
+  {
+    "id": "event-2",
+    "date": "October 2026",
+    "year": "2026",
+    "tag": "Guidance Finalized",
+    "tagType": "blue",
+    "title": "NIST IR 8547 Transition Timelines Finalized",
+    "authority": "NIST Information Security",
+    "description": "NIST released the final version of Interagency Report (IR) 8547, establishing formal deprecation of classical public-key cryptography (RSA, ECC, Diffie-Hellman) after 2030 and complete disallowance by 2035.",
+    "impact": "Defined clear compliance boundaries for public and private enterprise security roadmaps."
+  },
+  {
+    "id": "event-3",
+    "date": "December 2, 2026",
+    "year": "2026",
+    "tag": "Advisory",
+    "tagType": "red",
+    "title": "NSA Advisory: Immediate Actions to Push Toward Post-Quantum",
+    "authority": "National Security Agency (NSA)",
+    "description": "The NSA published an advisory calling on National Security System owners, operators and vendors to immediately accelerate their move to post-quantum cryptography. It lists six actions, starting with an inventory.",
+    "impact": "Turned PQC from a long-term plan into near-term work for national security systems, and a useful checklist for everyone else."
+  },
+  {
+    "id": "event-4",
+    "date": "December 3, 2026",
+    "year": "2026",
+    "tag": "Acceleration Notice",
+    "tagType": "magenta",
+    "title": "NIST Statement Urges Aggressive Acceleration",
+    "authority": "NIST Crypto Division",
+    "description": "Following the NSA announcement, NIST released a statement urging organizations to aggressively accelerate their migration schedules, signaling that formal deprecation deadlines may move forward sooner than originally planned.",
+    "impact": "Encouraged organizations to accelerate their migration schedules rather than wait for formal deadlines."
+  },
+  {
+    "id": "event-5",
+    "date": "December 3, 2026",
+    "year": "2026",
+    "tag": "Regulatory Guidance",
+    "tagType": "purple",
+    "title": "NY DFS Industry Letter: PQC Tied to Cybersecurity Part 500",
+    "authority": "New York Department of Financial Services (NY DFS)",
+    "description": "The NY DFS issued an industry regulatory letter to covered financial institutions, linking post-quantum cryptographic readiness and asset inventory obligations directly to Cybersecurity Regulation 23 NYCRR 500 compliance.",
+    "impact": "Financial services, banking, and insurance entities face regulatory oversight on their cryptographic asset inventories."
+  },
+  {
+    "id": "event-6",
+    "date": "December 31, 2030",
+    "year": "2030",
+    "tag": "US Gov Milestone",
+    "tagType": "teal",
+    "title": "PQC Key Establishment Deadline for High-Value US Federal Systems",
+    "authority": "Executive Order 14412",
+    "description": "Under Executive Order 14412, federal high value assets and high impact systems must use post-quantum cryptography for key establishment by this date.",
+    "impact": "Starts the phase-out of RSA and ECDH key exchange in these federal systems."
+  },
+  {
+    "id": "event-7",
+    "date": "December 31, 2031",
+    "year": "2031",
+    "tag": "US Gov Milestone",
+    "tagType": "cyan",
+    "title": "PQC Digital Signature Deadline for High-Value US Federal Systems",
+    "authority": "Executive Order 14412",
+    "description": "Under Executive Order 14412, the same federal systems must use post-quantum cryptography for digital signatures by this date.",
+    "impact": "Starts the phase-out of RSA and ECDSA signatures in these federal systems."
+  },
+  {
+    "id": "event-8",
+    "date": "2035",
+    "year": "2035",
+    "tag": "NIST Disallowance",
+    "tagType": "gray",
+    "title": "NIST Disallows Quantum-Vulnerable Public-Key Cryptography",
+    "authority": "NIST IR 8547",
+    "description": "NIST will disallow quantum-vulnerable public-key cryptography under its standards by 2035 (NIST IR 8547).",
+    "impact": "Systems conforming to NIST standards must operate exclusively on standardized post-quantum algorithms."
+  }
+]

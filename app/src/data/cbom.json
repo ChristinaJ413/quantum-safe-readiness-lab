@@ -1,0 +1,768 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:ca760a60-9342-40e9-8f1b-e86209c44f2b",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T18:35:55.636762+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "Quantum Safe Readiness Lab",
+          "name": "Quantum-Safe CBOM Scanner",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "acme-payments",
+      "version": "1.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-PSS",
+      "bom-ref": "crypto-asset-1",
+      "cryptoProperties": {
+        "assetType": "signature",
+        "algorithmProperties": {
+          "name": "RSA-PSS",
+          "parameter": "2048 bits",
+          "primitive": "signature"
+        },
+        "detectionContext": {
+          "filePath": "firmware/update_signer.py",
+          "lineNumber": 9,
+          "snippet": "signature = rsa_private_key.sign(",
+          "usage": "update_signer.py -> sign_firmware_binary()"
+        }
+      },
+      "properties": [
+        {
+          "name": "findingId",
+          "value": "FINDING-001"
+        },
+        {
+          "name": "ruleId",
+          "value": "RULE-FIRMWARE-SIGNER"
+        },
+        {
+          "name": "quantumRisk",
+          "value": "critical"
+        },
+        {
+          "name": "reason",
+          "value": "Firmware signing keys protect long-lived embedded POS devices (10-15+ year operational lifespans). Compromise allows unauthorized quantum-forged firmware updates."
+        },
+        {
+          "name": "replacement",
+          "value": "Stateful hash-based signatures (LMS/HSS RFC 8554, XMSS RFC 8391) or ML-DSA / SLH-DSA (FIPS 204/205)."
+        },
+        {
+          "name": "dataLifetimeYears",
+          "value": "15"
+        },
+        {
+          "name": "businessImpact",
+          "value": "critical"
+        },
+        {
+          "name": "priorityScore",
+          "value": "135.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDSA",
+      "bom-ref": "crypto-asset-2",
+      "cryptoProperties": {
+        "assetType": "signature",
+        "algorithmProperties": {
+          "name": "ECDSA",
+          "parameter": "P-256 (secp256r1)",
+          "primitive": "signature"
+        },
+        "detectionContext": {
+          "filePath": "api/payments.py",
+          "lineNumber": 14,
+          "snippet": "ec.ECDSA(hashes.SHA256())",
+          "usage": "payments.py -> sign_payment_instruction()"
+        }
+      },
+      "properties": [
+        {
+          "name": "findingId",
+          "value": "FINDING-002"
+        },
+        {
+          "name": "ruleId",
+          "value": "RULE-ECDSA-P256"
+        },
+        {
+          "name": "quantumRisk",
+          "value": "high"
+        },
+        {
+          "name": "reason",
+          "value": "Elliptic curve discrete logarithm problem (ECDLP) is fully solvable by Shor's algorithm on a quantum computer."
+        },
+        {
+          "name": "replacement",
+          "value": "ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) stateless hash-based signatures."
+        },
+        {
+          "name": "dataLifetimeYears",
+          "value": "7"
+        },
+        {
+          "name": "businessImpact",
+          "value": "severe"
+        },
+        {
+          "name": "priorityScore",
+          "value": "28.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "TLS",
+      "bom-ref": "crypto-asset-3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "algorithmProperties": {
+          "name": "TLS",
+          "parameter": "Version 1.2",
+          "primitive": "protocol"
+        },
+        "detectionContext": {
+          "filePath": "gateway/server.js",
+          "lineNumber": 12,
+          "snippet": "minVersion: 'TLSv1.2',",
+          "usage": "server.js -> options()"
+        }
+      },
+      "properties": [
+        {
+          "name": "findingId",
+          "value": "FINDING-003"
+        },
+        {
+          "name": "ruleId",
+          "value": "RULE-TLS-12"
+        },
+        {
+          "name": "quantumRisk",
+          "value": "high"
+        },
+        {
+          "name": "reason",
+          "value": "TLS 1.2 relies on classical key exchange (RSA / ECDHE) without native support for hybrid post-quantum key encapsulation mechanisms."
+        },
+        {
+          "name": "replacement",
+          "value": "Upgrade to TLS 1.3 with hybrid ML-KEM post-quantum key exchange groups."
+        },
+        {
+          "name": "dataLifetimeYears",
+          "value": "5"
+        },
+        {
+          "name": "businessImpact",
+          "value": "severe"
+        },
+        {
+          "name": "priorityScore",
+          "value": "21.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDHE",
+      "bom-ref": "crypto-asset-4",
+      "cryptoProperties": {
+        "assetType": "key-exchange",
+        "algorithmProperties": {
+          "name": "ECDHE",
+          "parameter": "P-256 (secp256r1)",
+          "primitive": "key-exchange"
+        },
+        "detectionContext": {
+          "filePath": "gateway/server.js",
+          "lineNumber": 14,
+          "snippet": "ecdhCurve: 'prime256v1:secp256r1',",
+          "usage": "server.js -> options()"
+        }
+      },
+      "properties": [
+        {
+          "name": "findingId",
+          "value": "FINDING-004"
+        },
+        {
+          "name": "ruleId",
+          "value": "RULE-ECDHE-NODE"
+        },
+        {
+          "name": "quantumRisk",
+          "value": "high"
+        },
+        {
+          "name": "reason",
+          "value": "ECDHE key exchange is susceptible to 'Harvest Now, Decrypt Later' (HNDL) attacks where encrypted traffic recorded today is decrypted by a future quantum computer."
+        },
+        {
+          "name": "replacement",
+          "value": "Hybrid post-quantum key exchange (e.g., X25519 + ML-KEM-768) in TLS 1.3."
+        },
+        {
+          "name": "dataLifetimeYears",
+          "value": "5"
+        },
+        {
+          "name": "businessImpact",
+          "value": "severe"
+        },
+        {
+          "name": "priorityScore",
+          "value": "21.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "Symmetric Secret / Key",
+      "bom-ref": "crypto-asset-5",
+      "cryptoProperties": {
+        "assetType": "secret",
+        "algorithmProperties": {
+          "name": "Symmetric Secret / Key",
+          "parameter": "Static String",
+          "primitive": "secret"
+        },
+        "detectionContext": {
+          "filePath": "api/auth.py",
+          "lineNumber": 10,
+          "snippet": "MOCK_JWT_SECRET = \"acme-insecure-hardcoded-secret-key-auth-2026-xyz\"",
+          "usage": "auth.py -> module-level"
+        }
+      },
+      "properties": [
+        {
+          "name": "findingId",
+          "value": "FINDING-005"
+        },
+        {
+          "name": "ruleId",
+          "value": "RULE-HARDCODED-SECRET"
+        },
+        {
+          "name": "quantumRisk",
+          "value": "high"
+        },
+        {
+          "name": "reason",
+          "value": "Hardcoded credentials and static signing keys expose cryptographic materials in source code, violating basic credential hygiene."
+        },
+        {
+          "name": "replacement",
+          "value": "Externalize secrets into a secure secrets manager (such as HashiCorp Vault) with automated rotation."
+        },
+        {
+          "name": "dataLifetimeYears",
+          "value": "5"
+        },
+        {
+          "name": "businessImpact",
+          "value": "severe"
+        },
+        {
+          "name": "priorityScore",
+          "value": "21.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA",
+      "bom-ref": "crypto-asset-6",
+      "cryptoProperties": {
+        "assetType": "key-exchange",
+        "algorithmProperties": {
+          "name": "RSA",
+          "parameter": "2048 bits",
+          "primitive": "key-exchange"
+        },
+        "detectionContext": {
+          "filePath": "api/auth.py",
+          "lineNumber": 15,
+          "snippet": "private_key = rsa.generate_private_key(",
+          "usage": "auth.py -> generate_auth_keypair()"
+        }
+      },
+      "properties": [
+        {
+          "name": "findingId",
+          "value": "FINDING-006"
+        },
+        {
+          "name": "ruleId",
+          "value": "RULE-RSA-KEYGEN"
+        },
+        {
+          "name": "quantumRisk",
+          "value": "high"
+        },
+        {
+          "name": "reason",
+          "value": "RSA public-key cryptography is vulnerable to polynomial-time factorization via Shor's algorithm on a cryptanalytically relevant quantum computer (CRQC)."
+        },
+        {
+          "name": "replacement",
+          "value": "ML-KEM (FIPS 203) for key encapsulation or ML-DSA (FIPS 204) for digital signatures."
+        },
+        {
+          "name": "dataLifetimeYears",
+          "value": "5"
+        },
+        {
+          "name": "businessImpact",
+          "value": "severe"
+        },
+        {
+          "name": "priorityScore",
+          "value": "21.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RS256 (RSA-SHA256)",
+      "bom-ref": "crypto-asset-7",
+      "cryptoProperties": {
+        "assetType": "signature",
+        "algorithmProperties": {
+          "name": "RS256 (RSA-SHA256)",
+          "parameter": "2048 bits / SHA-256",
+          "primitive": "signature"
+        },
+        "detectionContext": {
+          "filePath": "api/auth.py",
+          "lineNumber": 35,
+          "snippet": "token = jwt.encode(payload, pem_private_key, algorithm=\"RS256\")",
+          "usage": "auth.py -> issue_user_session_token()"
+        }
+      },
+      "properties": [
+        {
+          "name": "findingId",
+          "value": "FINDING-007"
+        },
+        {
+          "name": "ruleId",
+          "value": "RULE-JWT-RS256"
+        },
+        {
+          "name": "quantumRisk",
+          "value": "high"
+        },
+        {
+          "name": "reason",
+          "value": "RS256 uses RSA signatures that can be forged once CRQC quantum systems emerge, breaking session authentication and token trust."
+        },
+        {
+          "name": "replacement",
+          "value": "ML-DSA-65 / ML-DSA-87 (FIPS 204) or Ed25519 as an interim transition step."
+        },
+        {
+          "name": "dataLifetimeYears",
+          "value": "5"
+        },
+        {
+          "name": "businessImpact",
+          "value": "severe"
+        },
+        {
+          "name": "priorityScore",
+          "value": "21.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "TLS",
+      "bom-ref": "crypto-asset-8",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "algorithmProperties": {
+          "name": "TLS",
+          "parameter": "Version 1.2",
+          "primitive": "protocol"
+        },
+        "detectionContext": {
+          "filePath": "infra/nginx.conf",
+          "lineNumber": 16,
+          "snippet": "ssl_protocols TLSv1.2;",
+          "usage": "nginx.conf -> nginx:server_name payments.acme-internal.local;"
+        }
+      },
+      "properties": [
+        {
+          "name": "findingId",
+          "value": "FINDING-008"
+        },
+        {
+          "name": "ruleId",
+          "value": "RULE-TLS-12"
+        },
+        {
+          "name": "quantumRisk",
+          "value": "high"
+        },
+        {
+          "name": "reason",
+          "value": "TLS 1.2 relies on classical key exchange (RSA / ECDHE) without native support for hybrid post-quantum key encapsulation mechanisms."
+        },
+        {
+          "name": "replacement",
+          "value": "Upgrade to TLS 1.3 with hybrid ML-KEM post-quantum key exchange groups."
+        },
+        {
+          "name": "dataLifetimeYears",
+          "value": "5"
+        },
+        {
+          "name": "businessImpact",
+          "value": "severe"
+        },
+        {
+          "name": "priorityScore",
+          "value": "21.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "Static RSA Cipher Suite",
+      "bom-ref": "crypto-asset-9",
+      "cryptoProperties": {
+        "assetType": "key-exchange",
+        "algorithmProperties": {
+          "name": "Static RSA Cipher Suite",
+          "parameter": "RSA Key Exchange",
+          "primitive": "key-exchange"
+        },
+        "detectionContext": {
+          "filePath": "infra/nginx.conf",
+          "lineNumber": 17,
+          "snippet": "ssl_ciphers 'AES128-SHA:AES256-SHA:AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256';",
+          "usage": "nginx.conf -> nginx:server_name payments.acme-internal.local;"
+        }
+      },
+      "properties": [
+        {
+          "name": "findingId",
+          "value": "FINDING-009"
+        },
+        {
+          "name": "ruleId",
+          "value": "RULE-RSA-STATIC-CIPHERS"
+        },
+        {
+          "name": "quantumRisk",
+          "value": "high"
+        },
+        {
+          "name": "reason",
+          "value": "Static RSA key transport lacks forward secrecy and exposes recorded historical session traffic to retro-active decryption by quantum adversaries (HNDL)."
+        },
+        {
+          "name": "replacement",
+          "value": "Disable static RSA key exchange; migrate to TLS 1.3 with hybrid PQC key exchange."
+        },
+        {
+          "name": "dataLifetimeYears",
+          "value": "5"
+        },
+        {
+          "name": "businessImpact",
+          "value": "severe"
+        },
+        {
+          "name": "priorityScore",
+          "value": "21.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "SHA-1",
+      "bom-ref": "crypto-asset-10",
+      "cryptoProperties": {
+        "assetType": "hash",
+        "algorithmProperties": {
+          "name": "SHA-1",
+          "parameter": "160 bits",
+          "primitive": "hash"
+        },
+        "detectionContext": {
+          "filePath": "api/legacy_reports.py",
+          "lineNumber": 11,
+          "snippet": "sha1_hasher = hashlib.sha1()",
+          "usage": "legacy_reports.py -> generate_legacy_record_id()"
+        }
+      },
+      "properties": [
+        {
+          "name": "findingId",
+          "value": "FINDING-010"
+        },
+        {
+          "name": "ruleId",
+          "value": "RULE-SHA-1"
+        },
+        {
+          "name": "quantumRisk",
+          "value": "high"
+        },
+        {
+          "name": "reason",
+          "value": "SHA-1 is classically broken with practical collision attacks demonstrated since 2017. Deprecated by NIST and NSA."
+        },
+        {
+          "name": "replacement",
+          "value": "Upgrade immediately to SHA-256, SHA-384, or SHA-3."
+        },
+        {
+          "name": "dataLifetimeYears",
+          "value": "3"
+        },
+        {
+          "name": "businessImpact",
+          "value": "moderate"
+        },
+        {
+          "name": "priorityScore",
+          "value": "8.4"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "MD5",
+      "bom-ref": "crypto-asset-11",
+      "cryptoProperties": {
+        "assetType": "hash",
+        "algorithmProperties": {
+          "name": "MD5",
+          "parameter": "128 bits",
+          "primitive": "hash"
+        },
+        "detectionContext": {
+          "filePath": "api/legacy_reports.py",
+          "lineNumber": 18,
+          "snippet": "md5_hasher = hashlib.md5()",
+          "usage": "legacy_reports.py -> compute_legacy_report_checksum()"
+        }
+      },
+      "properties": [
+        {
+          "name": "findingId",
+          "value": "FINDING-011"
+        },
+        {
+          "name": "ruleId",
+          "value": "RULE-MD5"
+        },
+        {
+          "name": "quantumRisk",
+          "value": "high"
+        },
+        {
+          "name": "reason",
+          "value": "MD5 has severe collision vulnerabilities and is completely broken for cryptographic security and integrity verification."
+        },
+        {
+          "name": "replacement",
+          "value": "Upgrade immediately to SHA-256 or SHA-3."
+        },
+        {
+          "name": "dataLifetimeYears",
+          "value": "3"
+        },
+        {
+          "name": "businessImpact",
+          "value": "moderate"
+        },
+        {
+          "name": "priorityScore",
+          "value": "8.4"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "AES",
+      "bom-ref": "crypto-asset-12",
+      "cryptoProperties": {
+        "assetType": "symmetric",
+        "algorithmProperties": {
+          "name": "AES",
+          "parameter": "128 bits (CBC mode)",
+          "primitive": "symmetric"
+        },
+        "detectionContext": {
+          "filePath": "api/legacy_reports.py",
+          "lineNumber": 26,
+          "snippet": "cipher = Cipher(algorithms.AES(key_16_bytes), modes.CBC(iv), backend=default_backend())",
+          "usage": "legacy_reports.py -> encrypt_legacy_export_archive()"
+        }
+      },
+      "properties": [
+        {
+          "name": "findingId",
+          "value": "FINDING-012"
+        },
+        {
+          "name": "ruleId",
+          "value": "RULE-AES-128-CBC"
+        },
+        {
+          "name": "quantumRisk",
+          "value": "medium"
+        },
+        {
+          "name": "reason",
+          "value": "AES-128 provides only 64 bits of effective security under Grover's algorithm, falling below the modern 128-bit quantum security threshold. CBC mode also lacks authenticated integrity."
+        },
+        {
+          "name": "replacement",
+          "value": "Upgrade to AES-256-GCM for quantum safety and authenticated encryption."
+        },
+        {
+          "name": "dataLifetimeYears",
+          "value": "3"
+        },
+        {
+          "name": "businessImpact",
+          "value": "moderate"
+        },
+        {
+          "name": "priorityScore",
+          "value": "4.8"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "AES",
+      "bom-ref": "crypto-asset-13",
+      "cryptoProperties": {
+        "assetType": "symmetric",
+        "algorithmProperties": {
+          "name": "AES",
+          "parameter": "256 bits (GCM mode)",
+          "primitive": "symmetric"
+        },
+        "detectionContext": {
+          "filePath": "api/payments.py",
+          "lineNumber": 21,
+          "snippet": "aesgcm = AESGCM(master_key_32_bytes)",
+          "usage": "payments.py -> encrypt_card_token()"
+        }
+      },
+      "properties": [
+        {
+          "name": "findingId",
+          "value": "FINDING-013"
+        },
+        {
+          "name": "ruleId",
+          "value": "RULE-AES-256-GCM"
+        },
+        {
+          "name": "quantumRisk",
+          "value": "low"
+        },
+        {
+          "name": "reason",
+          "value": "Symmetric cipher with 256-bit key length. Grover's quantum search reduces effective security to 128 bits, which remains secure against quantum attacks."
+        },
+        {
+          "name": "replacement",
+          "value": "No replacement required. AES-256 is quantum-safe."
+        },
+        {
+          "name": "dataLifetimeYears",
+          "value": "7"
+        },
+        {
+          "name": "businessImpact",
+          "value": "severe"
+        },
+        {
+          "name": "priorityScore",
+          "value": "4.0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "SHA-2",
+      "bom-ref": "crypto-asset-14",
+      "cryptoProperties": {
+        "assetType": "hash",
+        "algorithmProperties": {
+          "name": "SHA-2",
+          "parameter": "256 bits",
+          "primitive": "hash"
+        },
+        "detectionContext": {
+          "filePath": "api/payments.py",
+          "lineNumber": 29,
+          "snippet": "sha256_hasher = hashlib.sha256()",
+          "usage": "payments.py -> calculate_transaction_hash()"
+        }
+      },
+      "properties": [
+        {
+          "name": "findingId",
+          "value": "FINDING-014"
+        },
+        {
+          "name": "ruleId",
+          "value": "RULE-SHA-256"
+        },
+        {
+          "name": "quantumRisk",
+          "value": "low"
+        },
+        {
+          "name": "reason",
+          "value": "Quantum collision attacks (BHT algorithm) reduce security slightly, but SHA-256 retains ~128 bits of collision resistance, compliant with NIST post-quantum guidance."
+        },
+        {
+          "name": "replacement",
+          "value": "No immediate replacement required. SHA-256 / SHA-384 are quantum-safe."
+        },
+        {
+          "name": "dataLifetimeYears",
+          "value": "7"
+        },
+        {
+          "name": "businessImpact",
+          "value": "severe"
+        },
+        {
+          "name": "priorityScore",
+          "value": "4.0"
+        }
+      ]
+    }
+  ]
+}

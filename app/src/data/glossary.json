@@ -1,0 +1,98 @@
+[
+  {
+    "term": "PQC (Post-Quantum Cryptography)",
+    "category": "Core Concept",
+    "definition": "New cryptographic mathematical algorithms designed to run on existing classical computers and servers, but specifically engineered to withstand attacks from future quantum computers.",
+    "analogy": "Upgrading the locks on your front doors with brand-new master keys before a new lock-picking tool becomes widely available."
+  },
+  {
+    "term": "Quantum Computer",
+    "category": "Core Concept",
+    "definition": "A novel class of computing machine that harnesses the principles of quantum mechanics (superposition and entanglement) to solve specific mathematical problems exponentially faster than any conventional supercomputer.",
+    "analogy": "While a classical computer navigates a maze by checking one path at a time, a quantum computer explores many paths simultaneously."
+  },
+  {
+    "term": "Public-Key Cryptography (Asymmetric)",
+    "category": "Foundational Math",
+    "definition": "A cryptographic system using pairs of mathematically linked keys: a public key (openly shared for encrypting or verifying) and a private key (kept secret for decrypting or signing).",
+    "analogy": "A physical mailbox: anyone can drop a letter through the public slot, but only the mailbox owner holds the private key to unlock and read the contents."
+  },
+  {
+    "term": "RSA (Rivest–Shamir–Adleman)",
+    "category": "Classical Algorithm",
+    "definition": "The foundational public-key cryptosystem used since the 1970s for secure communication, web certificates, and digital signatures. It relies on the classical difficulty of factoring large composite prime numbers.",
+    "analogy": "Multiplying two 300-digit prime numbers together is fast, but finding those original two primes from the product is nearly impossible for classical computers—though trivial for quantum computers."
+  },
+  {
+    "term": "ECC (Elliptic Curve Cryptography)",
+    "category": "Classical Algorithm",
+    "definition": "A modern asymmetric cryptography family based on the algebraic structure of elliptic curves over finite fields. It provides strong security with smaller key sizes than RSA, but is also fully vulnerable to quantum factoring.",
+    "analogy": "A compact, lightweight padlock that works great today, but shares the exact same quantum vulnerability as RSA."
+  },
+  {
+    "term": "Shor's Algorithm",
+    "category": "Quantum Theory",
+    "definition": "A quantum algorithm formulated by Peter Shor in 1994 that solves prime factorization and discrete logarithms in polynomial time. When run on a fault-tolerant quantum computer, it completely breaks RSA, ECC, and Diffie-Hellman.",
+    "analogy": "A specialized mathematical shortcut that solves the exact mathematical riddles underlying all modern public-key cryptography in minutes instead of millennia."
+  },
+  {
+    "term": "Grover's Algorithm",
+    "category": "Quantum Theory",
+    "definition": "A quantum search algorithm formulated by Lov Grover in 1996 that provides a quadratic speedup for unstructured search. For symmetric ciphers (like AES) and hash functions, it halves their effective security bits (e.g., AES-128 drops to 64-bit strength, while AES-256 remains rock-solid at 128-bit quantum strength).",
+    "analogy": "Cutting the difficulty of guessing a combination in half; double the key length (from 128 to 256 bits) and the lock remains completely unbreakable."
+  },
+  {
+    "term": "Harvest Now, Decrypt Later (HNDL)",
+    "category": "Threat Vector",
+    "definition": "A current intelligence and espionage practice where adversaries intercept and archive encrypted data today, intending to decrypt it years later when a cryptanalytically relevant quantum computer becomes operational.",
+    "analogy": "Stealing a locked safe from a warehouse today and keeping it in storage until the master safe-cracker tool is invented."
+  },
+  {
+    "term": "Crypto-Agility",
+    "category": "Architecture & Engineering",
+    "definition": "The architectural ability of software systems, protocols, and infrastructure to seamlessly switch or upgrade cryptographic algorithms and key sizes with minimal downtime and without code rewrites.",
+    "analogy": "Installing a standardized modular socket for your locks so you can swap in a new deadbolt in seconds whenever security standards change."
+  },
+  {
+    "term": "CBOM (Cryptography Bill of Materials)",
+    "category": "Inventory & Visibility",
+    "definition": "A machine-readable, structured inventory (using standard CycloneDX 1.6 specifications) that catalogs all cryptographic algorithms, key lengths, certificates, protocols, and dependencies across an enterprise codebase.",
+    "analogy": "A nutrition facts label and ingredient list for your software's cryptographic diet."
+  },
+  {
+    "term": "ML-KEM (Module-Lattice Key Encapsulation Mechanism)",
+    "category": "NIST PQC Standard",
+    "definition": "Standardized in NIST FIPS 203 (based on CRYSTALS-Kyber, co-developed by IBM). It provides quantum-safe public-key establishment to securely share symmetric encryption keys across public networks.",
+    "analogy": "The quantum-safe replacement for RSA and ECDH key exchanges used in HTTPS, TLS, and VPN handshakes."
+  },
+  {
+    "term": "ML-DSA (Module-Lattice Digital Signature Algorithm)",
+    "category": "NIST PQC Standard",
+    "definition": "Standardized in NIST FIPS 204 (based on CRYSTALS-Dilithium, co-developed by IBM). It produces quantum-safe digital signatures for verifying software identity, digital certificates, financial transactions, and JWT authentication.",
+    "analogy": "The quantum-safe notary stamp replacing RSA-PSS and ECDSA digital signatures."
+  },
+  {
+    "term": "SLH-DSA (Stateless Hash-Based Digital Signature Algorithm)",
+    "category": "NIST PQC Standard",
+    "definition": "Standardized in NIST FIPS 205 (based on SPHINCS+). A quantum-resistant digital signature scheme relying purely on standard hash functions rather than lattice math, serving as a robust secondary backup standard.",
+    "analogy": "A resilient backup signature mechanism that relies on battle-tested hash functions rather than new mathematical lattice assumptions."
+  },
+  {
+    "term": "Hybrid Key Exchange",
+    "category": "Migration Strategy",
+    "definition": "A transitional cryptographic method that combines a trusted classical algorithm (like X25519) with a post-quantum algorithm (like ML-KEM-768) during the TLS handshake. Data remains secure as long as at least one of the two algorithms remains unbroken.",
+    "analogy": "Installing two distinct locks from different manufacturers on the same door: a thief must crack both to gain entry."
+  },
+  {
+    "term": "TLS 1.3",
+    "category": "Network Protocol",
+    "definition": "The latest version of the Transport Layer Security protocol, which provides faster handshakes, removes obsolete classical ciphers, and natively supports hybrid post-quantum key exchange extensions.",
+    "analogy": "The modern highway for secure internet traffic engineered to easily carry post-quantum safety packages."
+  },
+  {
+    "term": "CNSA 2.0 (Commercial National Security Algorithm Suite 2.0)",
+    "category": "Government Mandate",
+    "definition": "The NSA's comprehensive cybersecurity guideline mandating specific post-quantum algorithms and timelines (FIPS 203 ML-KEM, FIPS 204 ML-DSA, LMS/XMSS) for protecting National Security Systems and critical infrastructure.",
+    "analogy": "The gold-standard playbook issued by government security leaders setting the transition roadmap for global industry."
+  }
+]

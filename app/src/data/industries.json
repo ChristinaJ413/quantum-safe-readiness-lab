@@ -1,0 +1,193 @@
+[
+  {
+    "id": "financial-services",
+    "name": "Financial Services",
+    "icon": "Finance",
+    "startingUrgency": "high",
+    "longLivedData": [
+      "Account & transaction histories (long compliance retention)",
+      "Mortgage & loan documentation (long lifecycle)",
+      "Proprietary algorithmic trade data & investment strategies",
+      "Customer KYC, biometric authentication & tax filings"
+    ],
+    "cryptoHotspots": [
+      "Payment authorization signing (ECDSA / RSA-PSS)",
+      "Partner interbank B2B TLS connections & SWIFT gateways",
+      "Hardware Security Modules (HSMs) & PIN pad encryption",
+      "Core banking system cryptography"
+    ],
+    "regulators": [
+      "NY DFS Part 500",
+      "PCI DSS"
+    ],
+    "riskStory": "[Hypothetical Example] A commercial bank uses classical RSA-2048 to secure SWIFT interbank settlement instructions and archival records. An adversary recording today's encrypted transaction streams could retroactively forge transaction authorizations or expose long-lived mortgage records once quantum systems emerge.",
+    "exampleQuestion": "Which cryptographic keys or certificates in your payment processing pipeline have lifespans or long-term data-protection requirements?"
+  },
+  {
+    "id": "healthcare",
+    "name": "Healthcare & Life Sciences",
+    "icon": "Hospital",
+    "startingUrgency": "high",
+    "longLivedData": [
+      "Electronic Health Records (EHR / protected for patient lifetime + decades)",
+      "Genomic sequencing and hereditary medical profiles",
+      "Clinical trial results & pre-patent pharmaceutical formulas",
+      "Patient identity and health insurance policy archives"
+    ],
+    "cryptoHotspots": [
+      "FHIR / HL7 REST APIs over TLS 1.2/1.3",
+      "Medical device firmware signing (infusion pumps, pacemakers)",
+      "Hospital EHR integration gateways & PACS imaging archives",
+      "Cloud-hosted patient portal authentication tokens"
+    ],
+    "regulators": [
+      "HIPAA",
+      "Privacy laws"
+    ],
+    "riskStory": "[Hypothetical Example] A hospital network exchanges patient genomic profiles with oncology research partners over TLS 1.2 with classical ECDHE. Adversaries intercepting these flows could stockpile immutable genetic data that remains sensitive across the patient's entire lifetime.",
+    "exampleQuestion": "How do your clinical software vendors and connected medical device manufacturers plan to issue quantum-safe firmware updates?"
+  },
+  {
+    "id": "government-defense",
+    "name": "Government & Defense",
+    "icon": "Government",
+    "startingUrgency": "highest",
+    "longLivedData": [
+      "Classified national security intelligence (decades of secrecy)",
+      "Citizen identity, census, and biometric master databases",
+      "Defense weapon system telemetry, radar signatures, and CAD blueprints",
+      "Diplomatic communication cables and treaty negotiations"
+    ],
+    "cryptoHotspots": [
+      "National Public Key Infrastructure (PKI) root CAs",
+      "PIV / CAC smartcard identity certificates",
+      "Tactical IPsec / MACsec VPN network tunnels",
+      "Secure boot firmware in embedded defense hardware"
+    ],
+    "regulators": [
+      "NSA CNSA 2.0",
+      "NIST IR 8547"
+    ],
+    "riskStory": "[Hypothetical Example] A government agency routes sensitive border monitoring sensor feeds over encrypted satellite links using RSA-2048 key exchange. Nation-state adversaries harvesting the encrypted streams could decrypt historical border surveillance intelligence decades later.",
+    "exampleQuestion": "Have all cryptographic assets across your primary mission-critical environments been cataloged into a machine-readable CBOM inventory?"
+  },
+  {
+    "id": "telco",
+    "name": "Telecommunications & 5G",
+    "icon": "Network_3",
+    "startingUrgency": "high",
+    "longLivedData": [
+      "Subscriber identity profiles & location metadata",
+      "Lawful intercept records and call detail records (CDRs)",
+      "Network topology maps and core routing configurations",
+      "Long-term wholesale interconnect roaming contracts"
+    ],
+    "cryptoHotspots": [
+      "SIM / eSIM authentication and 5G AKA protocols",
+      "5G Core service-based architecture (SBA) TLS endpoints",
+      "Backhaul IPsec tunnels between base stations and core",
+      "Optical transport and carrier router firmware signing"
+    ],
+    "regulators": [
+      "Critical infrastructure rules"
+    ],
+    "riskStory": "[Hypothetical Example] A national mobile operator secures 5G core control-plane signaling using ECDSA digital certificates. If those certificate roots are compromised by Shor's algorithm, adversaries could spoof network functions or intercept lawful communication channels.",
+    "exampleQuestion": "What is your roadmap for upgrading 5G standalone core TLS endpoints to hybrid ML-KEM key exchange?"
+  },
+  {
+    "id": "airlines-travel",
+    "name": "Airlines & Travel",
+    "icon": "Plane",
+    "startingUrgency": "medium-high",
+    "longLivedData": [
+      "Passport numbers, visa records, and passenger manifests",
+      "Frequent flyer loyalty accounts and balance ledgers",
+      "Aircraft maintenance and airworthiness audit logs (long retention)",
+      "Global Distribution System (GDS) settlement records"
+    ],
+    "cryptoHotspots": [
+      "Passenger booking APIs and mobile app session auth",
+      "Partner Electronic Data Interchange (EDI) feeds",
+      "Avionics and onboard line-replaceable unit (LRU) code signing",
+      "Airport biometric boarding gate integration links"
+    ],
+    "regulators": [
+      "Aviation security",
+      "Privacy laws"
+    ],
+    "riskStory": "[Hypothetical Example] An international airline signs avionics flight software updates using RSA-2048 keys with a long operational lifecycle. A future quantum adversary could forge counterfeit firmware packages for deployment to regional maintenance hangars.",
+    "exampleQuestion": "How long do cryptographic signing keys for aircraft maintenance and electronic flight bags remain in active operational service?"
+  },
+  {
+    "id": "energy-utilities",
+    "name": "Energy & Utilities",
+    "icon": "Flash",
+    "startingUrgency": "high",
+    "longLivedData": [
+      "Power grid substation topology & pipeline schematics",
+      "Operational Technology (OT) sensor telemetry and load histories",
+      "Customer smart meter billing and consumption records",
+      "Long-term renewable energy purchase power agreements"
+    ],
+    "cryptoHotspots": [
+      "SCADA Remote Terminal Units (RTUs) with long lifespans",
+      "Smart meter mesh network key distribution (Zigbee / cellular)",
+      "Substation IEC 62351 / DNP3 secure protocol wrappers",
+      "Generation plant safety system firmware roots of trust"
+    ],
+    "regulators": [
+      "NERC CIP",
+      "Critical infrastructure rules"
+    ],
+    "riskStory": "[Hypothetical Example] An electric utility operates thousands of remote substations with RTU microcontrollers hardcoded to verify firmware updates using RSA-1024/2048 keys. Because these devices cannot easily be replaced, they represent unpatchable long-term quantum exposure.",
+    "exampleQuestion": "What percentage of your substation OT and smart grid devices support over-the-air cryptographic algorithm updates?"
+  },
+  {
+    "id": "manufacturing",
+    "name": "Manufacturing & Industrial",
+    "icon": "Industry",
+    "startingUrgency": "medium",
+    "longLivedData": [
+      "Proprietary product CAD models and engineering blueprints",
+      "Trade secrets, chemical formulas, and robotics tooling code",
+      "Supply chain bills of materials (BOMs) and vendor contracts",
+      "Factory automation telemetry and predictive maintenance logs"
+    ],
+    "cryptoHotspots": [
+      "Industrial IoT (IIoT) sensor device certificates",
+      "Supplier collaboration extranets and B2B portals",
+      "Programmable Logic Controller (PLC) firmware signing",
+      "Digital twin cloud telemetry streams"
+    ],
+    "regulators": [
+      "IP protection",
+      "Supply-chain security"
+    ],
+    "riskStory": "[Hypothetical Example] An automotive manufacturer exchanges next-generation electric vehicle battery blueprints with tier-1 suppliers over classical TLS connections. An industrial competitor archiving these flows could uncover proprietary battery chemistry years before patent expiration.",
+    "exampleQuestion": "Where are proprietary CAD files and engineering blueprints encrypted during transit to third-party manufacturing partners?"
+  },
+  {
+    "id": "retail",
+    "name": "Retail & E-Commerce",
+    "icon": "ShoppingCart",
+    "startingUrgency": "medium",
+    "longLivedData": [
+      "Customer purchase histories and behavioral profiles",
+      "Stored payment card vault tokens and transaction hashes",
+      "Loyalty rewards balances and gift card ledgers",
+      "Supply chain fulfillment schedules and merchant contracts"
+    ],
+    "cryptoHotspots": [
+      "E-commerce web and mobile app TLS termination",
+      "Point-of-Sale (POS) terminal fleet firmware signing",
+      "Payment tokenization service APIs",
+      "Omnichannel loyalty rewards microservices"
+    ],
+    "regulators": [
+      "PCI DSS",
+      "Privacy laws"
+    ],
+    "riskStory": "[Hypothetical Example] A major retailer operates 50,000 POS checkout terminals that authenticate store-to-cloud batch settlements via classical RS256 JWT tokens. If those signing keys are broken, rogue actors could forge transaction approvals across physical store chains.",
+    "exampleQuestion": "How frequently are API signing secrets and payment tokenization keys rotated across your retail POS endpoints?"
+  }
+]

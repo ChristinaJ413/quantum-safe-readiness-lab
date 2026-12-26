@@ -1,0 +1,415 @@
+[
+  {
+    "id": "q1",
+    "number": 1,
+    "text": "Do you know where cryptography is being used across your enterprise today?",
+    "dimension": "visibility",
+    "relevantRoles": [
+      "CISO",
+      "Enterprise Architect"
+    ],
+    "options": [
+      {
+        "id": "q1_0",
+        "text": "No centralized inventory; crypto is embedded ad-hoc in codebase and infrastructure.",
+        "score": 0
+      },
+      {
+        "id": "q1_1",
+        "text": "Partial manual spreadsheets or static lists for major external TLS certificates only.",
+        "score": 1
+      },
+      {
+        "id": "q1_3",
+        "text": "Automated discovery across primary cloud workloads and public API endpoints.",
+        "score": 3
+      },
+      {
+        "id": "q1_4",
+        "text": "Comprehensive, continuous Cryptography Bill of Materials (CBOM) across all apps, code, HSMs, and infra.",
+        "score": 4
+      },
+      {
+        "id": "q1_ns",
+        "text": "Not sure / We have not audited cryptographic asset locations.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "q2",
+    "number": 2,
+    "text": "Who owns cryptographic risk and crypto-agility?",
+    "dimension": "ownership",
+    "relevantRoles": [
+      "CISO",
+      "CIO"
+    ],
+    "options": [
+      {
+        "id": "q2_0",
+        "text": "No defined owner; handled reactively when certificates expire or libraries break.",
+        "score": 0
+      },
+      {
+        "id": "q2_1",
+        "text": "Informally split between infrastructure operations and individual app developers.",
+        "score": 1
+      },
+      {
+        "id": "q2_3",
+        "text": "Assigned to the Information Security / PKI team, but without formal board reporting.",
+        "score": 3
+      },
+      {
+        "id": "q2_4",
+        "text": "Formal executive accountability (CISO/CIO) with dedicated Cryptographic Risk Governance committee.",
+        "score": 4
+      },
+      {
+        "id": "q2_ns",
+        "text": "Not sure / No designated cryptographic risk owner.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "q3",
+    "number": 3,
+    "text": "Which of your data needs to remain protected for the next 5, 10 or more years?",
+    "dimension": "urgency",
+    "relevantRoles": [
+      "Data & Privacy",
+      "Risk & Compliance"
+    ],
+    "options": [
+      {
+        "id": "q3_0",
+        "text": "Under 2 years (ephemeral session logs, short-lived telemetry)",
+        "score": 0,
+        "urgencyLevel": "low"
+      },
+      {
+        "id": "q3_1",
+        "text": "2 to 5 years (standard operational data, regular audit cycles)",
+        "score": 1,
+        "urgencyLevel": "medium"
+      },
+      {
+        "id": "q3_3",
+        "text": "5 to 10 years (financial records, payment tokens, customer identity, tax filings)",
+        "score": 3,
+        "urgencyLevel": "high"
+      },
+      {
+        "id": "q3_4",
+        "text": "Over 10 years (medical records, genomic data, government secrets, long-term trade secrets)",
+        "score": 4,
+        "urgencyLevel": "critical"
+      },
+      {
+        "id": "q3_ns",
+        "text": "Not sure / Data retention lifespans have not been formally categorized.",
+        "score": 0,
+        "urgencyLevel": "medium"
+      }
+    ]
+  },
+  {
+    "id": "q4",
+    "number": 4,
+    "text": "Which applications and systems would be hardest to change if cryptographic standards changed?",
+    "dimension": "agility",
+    "relevantRoles": [
+      "App Dev Leads",
+      "Critical App Owners"
+    ],
+    "options": [
+      {
+        "id": "q4_0",
+        "text": "Legacy mainframes, embedded IoT/firmware, and third-party vendor black-boxes with hardcoded crypto.",
+        "score": 0
+      },
+      {
+        "id": "q4_1",
+        "text": "Monolithic core business systems requiring months of manual code rewrites and regression testing.",
+        "score": 1
+      },
+      {
+        "id": "q4_3",
+        "text": "Microservices with centralized API gateways where protocol upgrades can be deployed via configuration.",
+        "score": 3
+      },
+      {
+        "id": "q4_4",
+        "text": "Fully modular, crypto-agile architecture with standardized abstraction layers and automated deployment pipelines.",
+        "score": 4
+      },
+      {
+        "id": "q4_ns",
+        "text": "Not sure / We have not mapped application cryptographic dependencies.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "q5",
+    "number": 5,
+    "text": "Do you have visibility into the algorithms, libraries, keys and certificates across your environment?",
+    "dimension": "visibility",
+    "relevantRoles": [
+      "PKI & Identity",
+      "DevSecOps"
+    ],
+    "options": [
+      {
+        "id": "q5_0",
+        "text": "No visibility into algorithm parameters, key lengths, or library versions.",
+        "score": 0
+      },
+      {
+        "id": "q5_1",
+        "text": "Visibility limited to external web certificates and public domain endpoints.",
+        "score": 1
+      },
+      {
+        "id": "q5_3",
+        "text": "Centralized Certificate Lifecycle Management (CLM), but limited insight into application libraries.",
+        "score": 3
+      },
+      {
+        "id": "q5_4",
+        "text": "Complete granular registry detailing algorithms, key lengths, curves, certificate chains, and library versions.",
+        "score": 4
+      },
+      {
+        "id": "q5_ns",
+        "text": "Not sure / We do not track cryptographic algorithm metadata.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "q6",
+    "number": 6,
+    "text": "Do you understand the cryptographic dependencies within your custom applications and third-party software?",
+    "dimension": "visibility",
+    "relevantRoles": [
+      "App Dev",
+      "Security Architects"
+    ],
+    "options": [
+      {
+        "id": "q6_0",
+        "text": "Third-party and open-source crypto dependencies are unknown and unmanaged.",
+        "score": 0
+      },
+      {
+        "id": "q6_1",
+        "text": "Basic Software Bill of Materials (SBOM) exists, but does not identify cryptographic algorithms or keys.",
+        "score": 1
+      },
+      {
+        "id": "q6_3",
+        "text": "Static code analysis scans for hardcoded secrets and known vulnerable crypto libraries in custom code.",
+        "score": 3
+      },
+      {
+        "id": "q6_4",
+        "text": "Full CBOM integration in CI/CD pipeline covering both internal source code and vendor software supply chain.",
+        "score": 4
+      },
+      {
+        "id": "q6_ns",
+        "text": "Not sure / Software cryptographic supply chain is unassessed.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "q7",
+    "number": 7,
+    "text": "If an algorithm needed to change tomorrow, how quickly could you respond without disrupting the business?",
+    "dimension": "agility",
+    "relevantRoles": [
+      "Platform Engineering",
+      "CTO"
+    ],
+    "options": [
+      {
+        "id": "q7_0",
+        "text": "More than 12 months; would require complex manual re-engineering and multi-team downtime.",
+        "score": 0
+      },
+      {
+        "id": "q7_1",
+        "text": "6 to 12 months; requires substantial codebase changes, re-architecture, and manual QA validation.",
+        "score": 1
+      },
+      {
+        "id": "q7_3",
+        "text": "1 to 6 months; configuration updates at proxy/gateway layers for data in transit, moderate code changes for app logic.",
+        "score": 3
+      },
+      {
+        "id": "q7_4",
+        "text": "Days to weeks; crypto-agile abstraction framework allows algorithm and key swaps via configuration and automated canary rollout.",
+        "score": 4
+      },
+      {
+        "id": "q7_ns",
+        "text": "Not sure / We have never tested an emergency cryptographic migration.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "q8",
+    "number": 8,
+    "text": "Is PQC already part of your security, risk or application modernization roadmap?",
+    "dimension": "roadmap",
+    "relevantRoles": [
+      "CISO",
+      "CIO/CTO"
+    ],
+    "options": [
+      {
+        "id": "q8_0",
+        "text": "Not on the roadmap; quantum risk is viewed as a distant problem.",
+        "score": 0
+      },
+      {
+        "id": "q8_1",
+        "text": "Informal awareness discussions, but no allocated budget, milestones, or project teams.",
+        "score": 1
+      },
+      {
+        "id": "q8_3",
+        "text": "Formal discovery or pilot initiative scheduled within the current 12-month security roadmap.",
+        "score": 3
+      },
+      {
+        "id": "q8_4",
+        "text": "Fully funded multi-year Quantum-Safe Migration Program with dedicated budget, architecture team, and executive KPIs.",
+        "score": 4
+      },
+      {
+        "id": "q8_ns",
+        "text": "Not sure / PQC status not formally discussed.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "q9",
+    "number": 9,
+    "text": "Who would own and act on the findings if cryptographic exposure were identified?",
+    "dimension": "ownership",
+    "relevantRoles": [
+      "CISO",
+      "Risk & Compliance"
+    ],
+    "options": [
+      {
+        "id": "q9_0",
+        "text": "No clear process; remediation would stall due to conflicting cross-team priorities.",
+        "score": 0
+      },
+      {
+        "id": "q9_1",
+        "text": "Passed to individual application development teams without centralized tracking or enforcement.",
+        "score": 1
+      },
+      {
+        "id": "q9_3",
+        "text": "Security Engineering prioritizes findings in Jira, with AppDev responsible for execution.",
+        "score": 3
+      },
+      {
+        "id": "q9_4",
+        "text": "Established DevSecOps SLA framework with joint CISO/CTO oversight, automated remediation tracking, and executive escalation.",
+        "score": 4
+      },
+      {
+        "id": "q9_ns",
+        "text": "Not sure / No remediation governance established.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "q10",
+    "number": 10,
+    "text": "Where could we start small to establish a baseline and learn?",
+    "dimension": "roadmap",
+    "relevantRoles": [
+      "Any Executive Sponsor",
+      "Lead Security Architect"
+    ],
+    "captureFreeText": true,
+    "options": [
+      {
+        "id": "q10_0",
+        "text": "Nowhere identified yet; looking for guidance on choosing a pilot environment.",
+        "score": 0
+      },
+      {
+        "id": "q10_1",
+        "text": "A non-production lab or internal developer sandbox.",
+        "score": 1
+      },
+      {
+        "id": "q10_3",
+        "text": "One priority business application or customer-facing API gateway with moderate data sensitivity.",
+        "score": 3
+      },
+      {
+        "id": "q10_4",
+        "text": "A designated high-impact production environment (e.g. core payments, patient portal, identity provider) ready for a first inventory.",
+        "score": 4
+      },
+      {
+        "id": "q10_ns",
+        "text": "Not sure / Need help choosing a scope.",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "id": "q11",
+    "number": 11,
+    "text": "As you deploy AI agents and agentic applications, how are machine identities, APIs, agent-to-agent communications and sensitive data being protected, and is crypto-agility part of that architecture?",
+    "dimension": "agility",
+    "relevantRoles": [
+      "CTO",
+      "AI / Platform Leads"
+    ],
+    "options": [
+      {
+        "id": "q11_0",
+        "text": "AI agents use static API tokens and classical TLS without crypto-agility or agent identity governance.",
+        "score": 0
+      },
+      {
+        "id": "q11_1",
+        "text": "Standard OAuth/JWT tokens with classical signatures; AI communication security is not differentiated.",
+        "score": 1
+      },
+      {
+        "id": "q11_3",
+        "text": "Short-lived mTLS and SPIFFE/SPIRE machine identities, with plans for hybrid post-quantum key exchange.",
+        "score": 3
+      },
+      {
+        "id": "q11_4",
+        "text": "Crypto-agile agent identity architecture with automated credential rotation, PQC-ready mTLS, and encrypted prompt/context telemetry.",
+        "score": 4
+      },
+      {
+        "id": "q11_ns",
+        "text": "Not sure / Agentic AI architecture security is currently being designed.",
+        "score": 0
+      }
+    ]
+  }
+]
