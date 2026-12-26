@@ -62,18 +62,6 @@ npm run build    # optional: production build
 └── lab-guide/
     └── LAB_GUIDE.md          Hands-on lab steps (30 to 45 minutes)
 ```
-
-## Built with IBM Bob
-
-This lab was built with IBM Bob, an AI software engineering assistant. Bob helped to:
-
-- Plan the lab and write the scanner, detection rules and verification script.
-- Build the Carbon-based web app, its pages and the JSON content.
-- Write the lab guide.
-- Fact check the app content against the project brief.
-
-In the lab itself, participants use an AI coding assistant (the guide uses Bob) to scan the sample app, explain findings, apply a fix and prove it with a re-scan. See [`lab-guide/LAB_GUIDE.md`](lab-guide/LAB_GUIDE.md).
-
 ## Reference facts
 
 - Executive Order 14412: PQC deadlines for high-value federal systems (key establishment by Dec 31, 2030, signatures by Dec 31, 2031).
